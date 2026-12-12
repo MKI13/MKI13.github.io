@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Esstisch aus Eiche in 3D · EF-Sinn</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header>
+    <img alt="EF-Sinn" src="../../optimized/logo-ef-sinn-b9defa4f-128.webp" width="64" height="58">
+    <div><h1 data-text="title">Esstisch aus Eiche</h1>
+      <p data-text="note">3D-Modell nach Fotos · Maße angenähert</p></div>
+  </header>
+  <main>
+    <canvas id="scene" tabindex="0" role="img" aria-describedby="hint" aria-label="Esstisch aus Eiche in 3D"></canvas>
+    <p role="status" id="status" data-text="loading">3D-Modell wird geladen …</p>
+    <figure id="fallback" hidden>
+      <img alt="Esstisch aus Eiche" data-photo="../../optimized/esstisch-02-16157492-960.webp">
+      <figcaption data-text="failure">Die 3D-Ansicht ist hier nicht verfügbar. Dieses Foto zeigt den Originaltisch.</figcaption>
+    </figure>
+    <noscript>Für die 3D-Ansicht ist JavaScript erforderlich.</noscript>
+  </main>
+  <footer>
+    <div class="tools">
+      <div class="views" role="group">
+        <button id="perspective" data-text="perspective" aria-pressed="true" type="button">Perspektive</button>
+        <button id="front" data-text="front" aria-pressed="false" type="button">Vorne</button>
+        <button id="side" data-text="side" aria-pressed="false" type="button">Seite</button>
+        <button id="top" data-text="top" aria-pressed="false" type="button">Oben</button>
+        <button id="wood" data-text="wood" aria-pressed="false" type="button">Hirnholz</button>
+        <button id="plinth" data-text="plinth" aria-pressed="false" type="button">Sockel</button>
+      </div>
+      <div class="actions" role="group">
+        <button type="button" id="play" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4.5 19 12 7 19.5Z"/><path class="pause" d="M8 5v14m8-14v14"/></svg>
+          <span data-text="play">Drehen</span>
+        </button>
+        <span class="divider"></span>
+        <button type="button" id="minus" aria-label="Verkleinern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button type="button" id="plus" aria-label="Vergrößern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></button>
+        <span class="divider"></span>
+        <button type="button" id="reset" aria-label="Ansicht zurücksetzen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 10a8.6 8.6 0 1 1 2.1 8M3 4v6h6"/></svg></button>
+      </div>
+    </div>
+    <p id="hint">Ziehen zum Drehen · Mausrad zum Zoomen</p>
+  </footer>
+  <script src="studio.js"></script>
+</body>
+</html>

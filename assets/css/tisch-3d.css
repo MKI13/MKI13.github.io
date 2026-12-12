@@ -1,0 +1,92 @@
+/* Nur an den Originalfotos des Eichentisches. */
+[data-ef-table] { position:relative }
+[data-ef-table] .ef-table-link {
+  position:absolute;
+  z-index:3;
+  top:14px;
+  left:14px;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  min-height:44px;
+  max-width:calc(100% - 28px);
+  padding:0 15px 0 12px;
+  border:1px solid #fff6;
+  border-radius:6px;
+  box-shadow:0 3px 14px #0e222934;
+  font:600 14px/1.2 system-ui,sans-serif;
+  letter-spacing:.005em;
+  background:#142e39f2;
+  color:#fff;
+  text-align:left;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.ef-table-link svg, .ef-table-close svg {
+  display:block;
+  flex:none;
+  width:22px;
+  height:22px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.55;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+.ef-table-link svg {color:#f2c58c}
+html.ef-table-open {overflow:hidden;overscroll-behavior:contain}
+dialog.ef-table-dialog {
+  position:fixed;
+  inset:0;
+  box-sizing:border-box;
+  width:min(1220px,94vw);
+  height:min(890px,92vh);
+  height:min(890px,92dvh);
+  margin:auto;
+  padding:0;
+  max-height:none;
+  max-width:none;
+  border:0;
+  border-radius:12px;
+  overflow:hidden;
+  color:#142e39;
+  background:#f8f7f3;
+  box-shadow:0 35px 118px #07141c5c;
+}
+.ef-table-dialog::backdrop {background:#0b1c25c9}
+.ef-table-dialog iframe {display:block;border:0;width:100%;height:100%;background:#f8f7f3}
+.ef-table-dialog .ef-table-close {
+  position:absolute;z-index:2;
+  top:max(16px,env(safe-area-inset-top));
+  right:max(16px,env(safe-area-inset-right));
+  width:44px;height:44px;
+  color:#142e39;
+  background:#fffc;
+  padding:0;
+  display:grid;
+  place-items:center;
+  border:1px solid #142e3933;
+  border-radius:50%;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+[data-ef-table] .ef-table-link:focus-visible, .ef-table-dialog .ef-table-close:focus-visible {
+  outline:3px solid #f2c58c;
+  outline-offset:3px;
+  box-shadow:0 0 0 6px #142e39;
+}
+@media (hover:hover) {
+  [data-ef-table] .ef-table-link:hover {background:#155a71}
+  .ef-table-dialog .ef-table-close:hover {background:#142e39;color:#fff}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ef-table-link,.ef-table-close,.ef-table-link svg {transition:background .22s,color .22s,transform .28s}
+  .ef-table-link:hover svg {transform:rotate(-9deg)}
+  .ef-table-dialog[open] {animation:ef-table-in .36s cubic-bezier(.15,.7,.25,1)}
+  @keyframes ef-table-in {from {opacity:0;transform:scale(.965)}to {opacity:1;transform:none}}
+}
+@media (max-width:760px),(max-height:550px) {
+  dialog.ef-table-dialog {width:100%;height:100vh;height:100dvh;border-radius:0}
+  .ef-table-dialog .ef-table-close {right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top))}
+  [data-ef-table] .ef-table-link {font-size:13px;top:10px;left:10px}
+}

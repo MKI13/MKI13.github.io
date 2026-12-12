@@ -1,0 +1,17 @@
+{
+  "length": 3000,
+  "width": 1100,
+  "height": 760,
+  "top": 70,
+  "leg": 140,
+  "foot": 182,
+  "footheight": 90,
+  "legEnd": 410,
+  "legSide": 60,
+  "seam": 2,
+  "finish": "Eiche hell",
+  "basis": "Proportionen nach Fotos, kein Aufmaß",
+  "planks": 8,
+  "width_basis": "Provisorische Einteilung der Plattenbreite bis zur Bestätigung.",
+  "foot_basis": "Sockel je aus einem Stück, umlaufende Maserung gemäß Angabe des Schreiners."
+}

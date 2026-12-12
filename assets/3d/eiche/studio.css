@@ -1,0 +1,145 @@
+:root {
+  --ink: #142e39;
+  --paper: #f8f7f3;
+  --gold: #f2c58c;
+  --muted: #50636a;
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  background-color: var(--paper);
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+[hidden] { display:none !important }
+body {
+  margin: 0;
+  display: grid;
+  height: 100vh;
+  height: 100dvh;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: auto minmax(0,1fr) auto;
+  background: radial-gradient(ellipse at 42% 28%,#fffefa 0%,#f8f7f3 60%,#ede9e0 115%);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+header {
+  display:flex;
+  align-items:center;
+  gap: clamp(14px,1.3vw,24px);
+  padding: max(env(safe-area-inset-top),clamp(20px,3.8vh,44px)) clamp(24px,3.6vw,62px) 0;
+}
+.embedded header {padding-right: 76px}
+header img {height: auto;width: clamp(48px,5.6vw,77px)}
+h1, p, figure {margin:0}
+h1 {font: normal clamp(26px,3vw,42px)/1.1 Georgia, "Times New Roman",serif;letter-spacing:-.036em}
+header p, footer p, figcaption, #status {
+  color:var(--muted);
+  font-size:clamp(13px,1.1vw,15px);
+  line-height:1.45;
+}
+header p {margin-top:5px}
+main {position:relative;min-width:0;min-height:0}
+canvas {
+  display:block;
+  width:100%;
+  height:100%;
+  touch-action:none;
+  cursor: grab;
+  user-select:none;
+  -webkit-user-select:none;
+}
+canvas:active {cursor:grabbing}
+canvas:focus-visible {outline:2px solid #155a71;outline-offset:-3px}
+#status, noscript {
+  position:absolute;top:50%;left:0;right:0;text-align:center;padding:0 12px;
+}
+figure {height:100%;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;padding:10px 24px}
+figure img {display:block;max-width:100%;max-height:80%;border-radius:6px;object-fit:contain;min-height:0}
+footer {
+  display:flex;flex-direction:column;align-items:center;
+  gap:15px;
+  padding:0 10px max(env(safe-area-inset-bottom),clamp(20px,3.6vh,42px));
+}
+.tools, .views, .actions, button {display:flex;align-items:center;justify-content:center}
+.tools {gap:16px;flex-wrap:wrap}
+.views, .actions {border-radius:32px;padding:4px}
+.views {background:#fffaf0a1;box-shadow:inset 0 0 0 1px #142e3926}
+.actions {background:var(--ink);color:white;box-shadow:0 5px 15px #142e391c}
+button {
+  background:transparent;
+  color:inherit;
+  border:0;
+  cursor:pointer;
+  font:500 14px/1 system-ui,sans-serif;
+  border-radius:25px;
+  min-height:44px;
+  min-width:46px;
+  padding:0 15px;
+  white-space:nowrap;
+  touch-action:manipulation;
+}
+button:focus-visible {outline:3px solid #b77323;outline-offset:3px}
+button:disabled {opacity:.42;cursor:default}
+button svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.actions button {padding:0 12px}
+#play {gap:6px;min-width:108px;padding:0 16px 0 12px}
+#play svg {color:var(--gold);width:19px;stroke-width:2}
+.play {fill:var(--gold)}
+#play[aria-pressed=false] .pause,#play[aria-pressed=true] .play {display:none}
+.divider {display:block;height:19px;margin:0 3px;background:#ffffff42;width:1px}
+.views button[aria-pressed=true] {background:#dde7e6;color:#113e4a}
+#hint {text-align:center}
+@media (hover:hover) {
+  button:enabled {transition:background .22s}
+  .views button:enabled:hover {background:#dbe5e4}
+  .actions button:enabled:hover {background:#ffffff20}
+}
+@media (max-width:780px) {
+  header {padding-left:max(16px,env(safe-area-inset-left));padding-right:16px;gap:12px}
+  .embedded header {padding-right:60px}
+  header img {width:42px}
+  header p {font-size:12px;margin-top:3px}
+  h1 {font-size:clamp(21px,5.6vw,28px)}
+  footer {gap:12px}
+  footer p {font-size:12px}
+  .tools {gap:12px;flex-direction:column}
+  .views button {font-size:13px;padding:0 clamp(7px,2.4vw,16px)}
+}
+@media (max-width:380px) {
+  .views button {padding:0 6px;font-size:12px;min-width:42px}
+  .embedded header img {display:none}
+  .views {max-width:98vw;flex-wrap:wrap}
+}
+@media (max-height:530px) {
+  header, .embedded header {padding-top:10px;padding-left:max(18px,env(safe-area-inset-left))}
+  header img {width:36px}
+  h1 {font-size:22px}
+  header p {font-size:11px;margin-top:0}
+  footer {padding-bottom:max(8px,env(safe-area-inset-bottom));gap:4px}
+  .tools {flex-direction:row;gap:8px}
+  .views button {font-size:12px;padding:0 8px;min-height:38px;min-width:39px}
+  .actions button {min-width:40px;padding:0 7px;min-height:38px}
+  #play {min-width:88px;padding:0 10px}
+  #hint {display:none}
+}
+/* Shortcuts for inspecting the grain on the same live mesh. */
+#wood,#plinth {color:#185469;font-weight:650}
+#wood[aria-pressed=true], #plinth[aria-pressed=true] {background:#142e39;color:#fff4df}
+@media (max-width:920px) and (min-height:531px) {
+  .tools {flex-direction:column;gap:12px}
+}
+@media (max-width:610px) and (min-height:531px) {
+  .views {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:24px;width:min(94vw,390px)}
+  .views button {font-size:clamp(11px,3.55vw,14px);padding:0 2px;min-width:0}
+}
+@media (max-height:530px) and (max-width:830px) {
+  #front,#side,#top {display:none}
+}
+@media (max-height:530px) and (max-width:550px) {
+  .views button {padding:0 6px;font-size:12px}
+  .tools {flex-direction:column;gap:4px}
+}
+@media (max-height:530px) and (min-width:831px) {
+  .views button {padding:0 7px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce) {button {transition:none!important}}

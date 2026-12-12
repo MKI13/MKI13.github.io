@@ -1,0 +1,5 @@
+/Eiche.glb
+/oak.jpg
+/*.blend[0-9]*
+/probe.png
+/__pycache__/

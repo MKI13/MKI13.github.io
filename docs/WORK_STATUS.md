@@ -1,12 +1,38 @@
 # EF-Sinn Webseite – dauerhafter Arbeitsstand
 
-Stand: 25. November 2026 · Website-Version: `v2026.11.25.1` · Sprachskript: `20261125.1`
+Veröffentlichter Stand vom 25. November 2026 · Website-Version: `v2026.11.25.1` · Sprachskript: `20261125.1`
+
+## 12. Dezember 2026 · Eichentisch, überarbeitete Holzdetails
+
+**[Beim Aufmaß weiterarbeiten](../tools/eichentisch/README.md)** · [Aufgabe #26 mit Abnahmekriterien](https://github.com/MKI13/MKI13.github.io/issues/26)
+
+Der Arbeitszweig `website/eichentisch-v2` basiert auf `dcf58e8`. Die Freigabe für die Veröffentlichung steht aus. Zuerst die Einzelbreiten aller Balken in derselben Richtung aufnehmen und die Summe mit der Plattenbreite vergleichen. Die [bearbeitbare Blender-Datei](../tools/eichentisch/eiche.blend), die [Modellparameter](../tools/eichentisch/params.json) und der reproduzierbare Export liegen mit dem Modell vor.
+
+Die [3D-Ansicht](https://github.com/MKI13/MKI13.github.io/commit/3655b416a7edec6346bbfac8a7e5b827fc15608a) ist getrennt vom Feinschliff gespeichert. Die Startseite, die fünfte Referenz und die Seite Möbelbau öffnen am jeweiligen Originalfoto dieselbe 3D-Ansicht. Erst der Klick lädt das Modell. Die vier Gesamtansichten und zwei Nahaufnahmen verwenden dieselbe Geometrie. Die Darstellung unterstützt WebGL und Canvas 2D. Falls beide Wege scheitern, erscheint die Originalaufnahme.
+
+### Handwerkliche Vorgaben für die nächsten Bearbeitungen
+
+Der Inhaber ist Schreiner und legt Wert auf eine auch in Nahaufnahmen nachvollziehbare Konstruktion. Vor der Übergabe jedes Modells die Faserrichtung, den Werkstoff, die tatsächlichen Bauteilgrenzen und die Holzzeichnung über Kanten und Fasen abgleichen. Jedes Hirnholzfeld muss genau die Breite seines Balkens einnehmen. Die Jahresringe müssen zur Ansicht auf der Oberseite und den Außenkanten gehören. Beim Eichentisch ist jeder Fußsockel nach Angabe des Inhabers aus einem Stück gefertigt. Seine Maserung läuft um alle vier Ecken.
+
+Die Anzahl der Plattenbalken sowie die Abmessungen sind unbestätigt. Angenommen wurden acht gleich breite Balken je Plattenhälfte bei 1.100 mm Plattenbreite. Die Textur ist eine berechnete Annäherung. Der Tisch ist ein Anschauungsmodell. Für Maße, verdeckte Verbindungen und eine mögliche Auszugsfunktion fehlen gesicherte Angaben.
+
+### Stand der Prüfung
+
+46 automatisierte Tests bestanden. Alle 36 Körper wurden nach dem Export überprüft. Die Ober- und Stirnseiten wurden anhand der jeweiligen Balkenbreite abgeglichen. Die Grafik wurde mit OpenGL ES und der JavaScript-Softwaredarstellung in sechs Ansichten für Hoch- und Querformat geprüft. Die Interaktionen liefen mit simulierten Eingaben. Der lokale Browser-Audit war ohne ausführbares Chromium nicht möglich. Die Ergebnisse von „Website Quality“ stehen unter „Checks“ im Pull Request. Die Abnahme auf einem echten Mobilgerät bleibt separat offen.
+
+Die Blender-Datei wurde mit eingebetteter Textur und 36 Bauteilen erneut geöffnet. Der Neuaufbau mit Blender 4.3.2 ergab eine bytegleiche GLB-Datei mit 4.027.088 Bytes. Die Prüfung umfasst die 16 Balkenabschnitte, die vier umlaufenden Sockeltexturen und die geschlossenen Körper. Die SHA-256-Prüfsumme der V2 lautet `bc5910519a576902124f67ad37f0a57b92edf31ee5a0d21717b4ff65809a954b`.
+
+Vor Veröffentlichung sind die Proportionen mit dem Inhaber abzugleichen und die Browserprüfungen einschließlich der Touch-Bedienung, Galerie und Sprache auf der Vorschau auszuführen. Danach den aktuellen Stand von main und etwaige Reviews prüfen. Die bestehende Freigabe zur früheren Version gilt nicht als Freigabe für diese Ansicht.
+
+### Optionale Ergänzung zur Startseite
+
+Der [zweite Änderungssatz](https://github.com/MKI13/MKI13.github.io/commit/908580f984fddfa7bdaeed748e73cd8de56001ad) übernimmt den vorher ausgewählten Feinschliff mit Fotogalerie, Sprachmenü und zurückhaltenden Animationen. Die ursprünglichen acht WebP-Dateien wurden anhand ihrer Prüfsummen zugeordnet. Die Erweiterung greift erst nach dem Laden des Wörterbuchs. Die Ansicht am Tisch wird unabhängig davon über den ersten Änderungssatz eingebunden. Beide Schritte liegen zur Prüfung vor und wurden nicht veröffentlicht.
 
 ## Zuerst lesen, wenn ein Chat endet
 
 Repository: `MKI13/MKI13.github.io`. **GitHub Pages veröffentlicht `main` aus `/` unter `https://www.ef-sinn.de/`.** Der zu Beginn vorgefundene Repository-Standardzweig war ein alter Designzweig; deshalb Produktionsstand immer ausdrücklich gegen `main` prüfen. Keine anderen Projekte auf dem GEEKOM-PC verändern.
 
-Die erneute Fertigstellung und Veröffentlichung nach bestandenen Tests wurden vom Inhaber freigegeben. Eine alte Chatnotiz zu Commit `e066bc7` ließ sich auf GitHub nicht verifizieren. Ausgangspunkt dieser tatsächlich implementierten Version ist `f39d5fff849e9bbcb2d03e4e26259a5c6cb5ef0d`; ältere behauptete Testergebnisse werden nicht übernommen.
+Die damalige Freigabe zur Fertigstellung und Veröffentlichung nach bestandenen Tests bezog sich auf den Novemberstand. Eine alte Chatnotiz zu Commit `e066bc7` ließ sich auf GitHub nicht verifizieren. Ausgangspunkt dieser tatsächlich implementierten Version ist `f39d5fff849e9bbcb2d03e4e26259a5c6cb5ef0d`; ältere behauptete Testergebnisse werden nicht übernommen.
 
 ## Deutsch als Standardsprache
 
