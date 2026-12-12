@@ -7,7 +7,7 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = resolve(ROOT, '.qa-results');
 await mkdir(OUTPUT, {recursive:true});
-const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.ico':'image/x-icon','.xml':'application/xml','.txt':'text/plain'};
+const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.ico':'image/x-icon','.xml':'application/xml','.txt':'text/plain','.glb':'model/gltf-binary'};
 const server = createServer(async (request,response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url,'http://localhost').pathname);
@@ -253,6 +253,45 @@ try {
     assert.equal(p.url(),before); assert.deepEqual(posts,[]); assert.ok(!p.url().includes('PRIVATE_TEST_MARKER'));
     await p.screenshot({path:resolve(OUTPUT,'contact-no-javascript.png')}); await isolated.close();
   });
+  // Load the WebGL scene only after user interaction, including on touch devices.
+  for (const [path,width] of [['index.html',390],['portfolio.html',1440],['leistungen/moebelbau.html',768]]) {
+    await check('Eichentisch in 3D – '+path, async()=>{
+      const isolated=await browser.newContext({locale:'de-DE',viewport:{width,height:844},hasTouch:true,reducedMotion:'reduce'});
+      try {
+        const p=await isolated.newPage(), requests=[], errors=[];
+        p.on('request',req=>{ if (new URL(req.url()).pathname.endsWith('/eiche.glb')) requests.push(req.url()); });
+        p.on('pageerror',err=>errors.push(err.message));
+        await ready(p,path);
+        assert.equal(requests.length,0);
+        const open=p.locator('.ef-table-link');
+        assert.equal(await open.count(),1);
+        await open.tap();
+        const view=p.frameLocator('.ef-table-dialog iframe');
+        await view.locator('#status[hidden]').waitFor({state:'attached'});
+        assert.equal(await view.locator('#scene').isVisible(),true);
+        assert.equal(await view.locator('#fallback').isVisible(),false);
+        assert.equal(requests.length,1);
+        for (const id of ['wood','plinth']) {
+          const control=view.locator('#'+id);
+          await control.tap();
+          assert.equal(await control.getAttribute('aria-pressed'),'true');
+          await p.screenshot({path:resolve(OUTPUT,'eiche-'+id+'-'+width+'.png')});
+        }
+        await view.locator('#plus').tap();
+        await view.locator('#top').tap();
+        assert.equal(await view.locator('#top').getAttribute('aria-pressed'),'true');
+        await view.locator('#play').tap();
+        assert.equal(await view.locator('#play').getAttribute('aria-pressed'),'true');
+        await view.locator('#reset').tap();
+        assert.equal(await view.locator('#play').getAttribute('aria-pressed'),'false');
+        await p.screenshot({path:resolve(OUTPUT,'eiche-'+width+'.png')});
+        await view.locator('#scene').press('Escape');
+        await p.locator('.ef-table-dialog iframe').waitFor({state:'detached'});
+        assert.equal(await open.evaluate(el=>document.activeElement===el),true);
+        assert.deepEqual(errors,[]);
+      } finally { await isolated.close(); }
+    });
+  }
   const imageEvidence=[];
   for(const scenario of [{width:390,dpr:2},{width:820,dpr:1},{width:1440,dpr:1},{width:1440,dpr:2},{width:1440,dpr:1,fallback:true}]) {
     await check(`Gallery selects appropriate images ${scenario.width}px DPR ${scenario.dpr}${scenario.fallback?' (explicit fallback forced)':''}`,async()=>{
