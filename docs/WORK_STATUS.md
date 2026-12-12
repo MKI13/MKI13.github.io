@@ -18,6 +18,10 @@ Die Anzahl der Plattenbalken sowie die Abmessungen sind unbestätigt. Angenommen
 
 Vor Veröffentlichung sind die Proportionen mit dem Inhaber abzugleichen und die Browserprüfungen einschließlich der Touch-Bedienung, Galerie und Sprache auf der Vorschau auszuführen. Danach den aktuellen Stand von main und etwaige Reviews prüfen. Die bestehende Freigabe zur früheren Version gilt nicht als Freigabe für diese Ansicht.
 
+### Optionale Ergänzung zur Startseite
+
+Der zweite lokale Änderungssatz übernimmt den vorher ausgewählten Feinschliff mit Fotogalerie, Sprachmenü und zurückhaltenden Animationen. Die ursprünglichen acht WebP-Dateien wurden anhand ihrer Prüfsummen zugeordnet. Die Erweiterung greift erst nach dem Laden des Wörterbuchs. Die Ansicht am Tisch wird unabhängig davon über den ersten Änderungssatz eingebunden. Beide Schritte liegen zur Prüfung vor und wurden nicht veröffentlicht.
+
 ## Zuerst lesen, wenn ein Chat endet
 
 Repository: `MKI13/MKI13.github.io`. **GitHub Pages veröffentlicht `main` aus `/` unter `https://www.ef-sinn.de/`.** Der zu Beginn vorgefundene Repository-Standardzweig war ein alter Designzweig; deshalb Produktionsstand immer ausdrücklich gegen `main` prüfen. Keine anderen Projekte auf dem GEEKOM-PC verändern.
