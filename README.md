@@ -2,6 +2,12 @@
 
 Öffentliche Webseite der Schreinerwerkstatt EF-Sinn in München und Unterhaching. Statisches HTML, CSS und lokales JavaScript; Veröffentlichung über GitHub Pages unter **www.ef-sinn.de**.
 
+## Eichentisch V2 · Arbeitsstand vom 12. Dezember 2026
+
+**[Hier weiterarbeiten – Modell, Ansichten und Anleitung](tools/eichentisch/README.md)**
+
+Zuerst die Balkenbreiten von einer Stirnseite aus der Reihe nach messen und in [Aufgabe #26](https://github.com/MKI13/MKI13.github.io/issues/26) festhalten. Die 3D-Ansicht und der separate Feinschliff der Startseite liegen im Zweig `website/eichentisch-v2`. Die Freigabe für die öffentliche Website steht aus.
+
 ## Bei einem neuen Chat oder Arbeitsauftrag zuerst lesen
 
 **`docs/WORK_STATUS.md`** enthält den aktuellen Abschlussstand, Prüfungen und offene Aufgaben. Ergänzend gelten `AGENTS.md` und die offenen GitHub-Issues. Nicht aus einem abgebrochenen Chat auf einen veröffentlichten Stand schließen.
